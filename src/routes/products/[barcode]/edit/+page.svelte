@@ -354,6 +354,11 @@
 				if (packResult.error) {
 					trackOffEvent('contribution', 'edit_failed');
 					console.error('Packaging update failed:', packResult.error);
+					toastCtx.error(
+						$_('product.edit.toast.packaging_save_error', {
+							default: 'Product saved. Failed to save packaging. Please try again.'
+						})
+					);
 					console.groupEnd();
 					return;
 				} else {
