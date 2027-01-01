@@ -205,9 +205,11 @@
 			{#await data.productCount}
 				<span class="h-6 w-16 skeleton rounded"></span>
 			{:then productCount}
-				<CountUp value={productCount} />
-			{:catch}
-				<span class="text-base-content/70">--</span>
+				{#if productCount !== null}
+					<CountUp value={productCount} />
+				{:else}
+					<span class="text-base-content/70">--</span>
+				{/if}
 			{/await}
 		</h2>
 		<p class="text-base-content/70">{$_('landing.products_count')}</p>
@@ -221,9 +223,11 @@
 			{#await data.contributorCount}
 				<span class="h-6 w-16 skeleton rounded"></span>
 			{:then contributorCount}
-				<CountUp value={contributorCount} />
-			{:catch}
-				<span class="text-base-content/70">--</span>
+				{#if contributorCount !== null}
+					<CountUp value={contributorCount} />
+				{:else}
+					<span class="text-base-content/70">--</span>
+				{/if}
 			{/await}
 		</h2>
 		<p class="text-base-content/70">{$_('landing.contributors_count')}</p>

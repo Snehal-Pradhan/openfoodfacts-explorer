@@ -14,6 +14,9 @@ const fixture = (name) =>
 
 // Route table: first match wins. Barcodes select the fixture.
 const routes = [
+	// Exercise the homepage fallback for a missing count and a failed request.
+	{ match: (url) => url.pathname === '/.json', body: () => ({}) },
+	{ match: (url) => url.pathname === '/facets/contributors.json', status: 503, body: () => ({}) },
 	{
 		match: (url) => url.pathname === '/api/v3/product/3017620422003',
 		body: () => fixture('product-rich')
