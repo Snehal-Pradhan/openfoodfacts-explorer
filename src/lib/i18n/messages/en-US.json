@@ -684,6 +684,7 @@
 			"photo_licence": "Creative Commons Attribution - ShareAlike 3.0",
 			"toast": {
 				"save_success": "Product saved successfully!",
+				"packaging_save_error": "Failed to save packaging. Other product changes were saved. Please try again.",
 				"save_error": "Failed to save product. Please try again."
 			},
 			"add_nutrient": "Add Nutrient",

@@ -70,6 +70,29 @@ test.describe('edit product', () => {
 		await expect(page).toHaveURL(new RegExp(`/products/${BARCODE}$`));
 	});
 
+	test('shows an error when the packaging save fails after the product saves', async ({ page }) => {
+		await loginAs(page);
+		await blockExternalHosts(page);
+		const saved = interceptSave(page, (route) =>
+			route.fulfill({ json: { status: 1, status_verbose: 'fields saved' } })
+		);
+		await page.goto(EDIT_URL);
+		const quantity = await quantityField(page);
+		await quantity.fill('500 g');
+		await page.route(`**/api/v3/product/${BARCODE}*`, (route) =>
+			route.request().method() === 'PATCH'
+				? route.fulfill({ status: 500, json: { error: 'Packaging update failed' } })
+				: route.fallback()
+		);
+		await page.getByRole('button', { name: /save/i }).click();
+		await saved;
+		await expect(
+			page.getByRole('alert').filter({ hasText: 'Failed to save packaging' })
+		).toBeVisible();
+		await expect(page).toHaveURL(new RegExp(`${EDIT_URL}$`));
+		await expect(quantity).toHaveValue('500 g');
+	});
+
 	test('keeps the user on the form when saving fails', async ({ page }) => {
 		await loginAs(page);
 		await blockExternalHosts(page);
